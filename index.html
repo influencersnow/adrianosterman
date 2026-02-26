@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adriano Valentino (ARTISTA): De influencer a una nueva faceta profesional | Diario Expresso</title>
+    <style>
+        /* Reseteo y variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --news-red: #cc0000; /* Rojo intenso estilo prensa */
+            --text-dark: #1a1a1a;
+            --text-gray: #666;
+            --bg-body: #f4f4f4;
+            --bg-white: #ffffff;
+            --border-light: #ddd;
+            --font-sans: 'Arial', 'Helvetica Neue', sans-serif;
+            --font-serif: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--news-red);
+        }
+
+        /* Cabecera del Diario */
+        .site-header {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid #ccc;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .header-top {
+            background-color: #f8f8f8;
+            border-bottom: 1px solid #eee;
+            padding: 5px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .header-main {
+            padding: 20px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Impact', 'Arial Black', sans-serif; /* Fuente fuerte para EXPRESSO */
+            font-size: 3.5rem;
+            color: var(--news-red);
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            line-height: 1;
+            font-style: italic; /* Un toque dinámico */
+        }
+
+        .logo span {
+            color: var(--text-dark);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            display: block;
+            font-family: var(--font-sans);
+            font-style: normal;
+            margin-top: -5px;
+            text-align: right;
+        }
+
+        .main-nav {
+            background-color: #222;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .main-nav li a {
+            color: #fff;
+            padding: 10px 20px;
+            display: block;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .main-nav li a:hover {
+            background-color: var(--news-red);
+        }
+
+        /* Contenedor Principal */
+        .main-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 40px;
+        }
+
+        /* Área del Artículo */
+        .article-area {
+            background-color: var(--bg-white);
+            padding: 40px;
+            border: 1px solid #e1e1e1;
+        }
+
+        .breadcrumb {
+            font-size: 0.75rem;
+            color: var(--news-red);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+            border-bottom: 1px solid var(--news-red);
+            display: inline-block;
+            padding-bottom: 3px;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #000;
+            font-weight: 700;
+        }
+
+        .article-lead {
+            font-size: 1.2rem;
+            color: #444;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+            color: #777;
+            text-transform: uppercase;
+        }
+
+        .article-image-container {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .article-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-caption {
+            font-size: 0.8rem;
+            color: #666;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-family: var(--font-sans);
+        }
+
+        /* Contenido del Texto */
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: #111;
+            line-height: 1.8;
+        }
+
+        .article-content p {
+            margin-bottom: 20px;
+        }
+
+        .article-content p:first-of-type::first-letter {
+            font-size: 3.8rem;
+            float: left;
+            line-height: 0.8;
+            margin-right: 10px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* Ficha Técnica Estilo Noticia */
+        .data-box {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-left: 5px solid var(--news-red);
+            padding: 20px;
+            margin: 30px 0;
+            font-family: var(--font-sans);
+        }
+
+        .data-box h4 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: var(--news-red);
+            font-weight: 800;
+        }
+
+        .data-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .data-box li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            border-bottom: 1px dotted #ccc;
+            padding-bottom: 8px;
+        }
+        
+        .data-box li strong {
+            color: #333;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .widget {
+            background-color: var(--bg-white);
+            padding: 20px;
+            border: 1px solid #e1e1e1;
+        }
+
+        .widget-title {
+            font-size: 1rem;
+            border-bottom: 2px solid #000;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .news-list {
+            list-style: none;
+        }
+
+        .news-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .news-list li a {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            line-height: 1.3;
+            color: #000;
+            font-weight: bold;
+        }
+        
+        .news-list li a:hover {
+            color: var(--news-red);
+        }
+
+        .news-list span {
+            display: block;
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #111;
+            color: #fff;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 5px solid var(--news-red);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .footer-logo {
+            font-family: 'Impact', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .article-title {
+                font-size: 2rem;
+            }
+            .logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-top">
+            Martes, 09 de Junio de 2019 | Lima, Perú
+        </div>
+        <div class="header-main">
+            <div class="logo">
+                EXPRESSO
+                <span>DIARIO DIGITAL</span>
+            </div>
+            <div style="background:#eee; color:#999; width:400px; height:60px; display:flex; align-items:center; justify-content:center; font-size:0.7rem;">PUBLICIDAD</div>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#">Portada</a></li>
+                <li><a href="#">Política</a></li>
+                <li><a href="#">Economía</a></li>
+                <li><a href="#">Actualidad</a></li>
+                <li><a href="#">Espectáculos</a></li>
+                <li><a href="#">Cultural</a></li>
+                <li><a href="#">Deportes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        
+        <main class="article-area">
+            <span class="breadcrumb">Cultural / Entrevistas</span>
+            <h1 class="article-title">Adriano Valentino: “A los 20 años, he decidido reinventarme y consolidar mi faceta como artista”</h1>
+            
+            <p class="article-lead">El creador de contenido Adriano Valentino Amado, conocido en sus inicios como Adrianovlogs, anuncia una reestructuración total de su carrera. Atrás quedan los videos controversiales para dar paso a un portafolio de alianzas estratégicas.</p>
+            
+            <div class="article-meta">
+                <span><strong>Redacción Expresso</strong></span>
+                <span>Actualizado: 09/06/2019 08:30h</span>
+            </div>
+
+            <div class="article-image-container">
+                <img src="https://i.ibb.co/Wvx8KvbN/Captura-de-pantalla-2026-02-26-a-la-s-2-16-25-a-m.png" alt="Adriano Valentino posando" class="article-image">
+                <div class="image-caption">NUEVA ETAPA. Adriano Valentino Amado presenta su perfil profesional.</div>
+            </div>
+
+            <div class="article-content">
+                <p>La madurez llega de distintas formas en el mundo digital y para Adriano Valentino Amado, alcanzar los 20 años ha significado un punto de quiebre necesario. Lejos de las luces efímeras de las redes sociales y las polémicas que alguna vez rodearon a su alter ego 'Adrianovlogs', el joven ha decidido tomar las riendas de su futuro profesional presentándose formalmente bajo el sello de <strong>Adriano Valentino (ARTISTA)</strong>.</p>
+                
+                <p>En un entorno donde los creadores de contenido nacen y desaparecen con rapidez, la estrategia de Valentino apunta a la consolidación mediática y a la gestión profesional de talentos. Según el comunicado difundido este 9 de junio, su objetivo principal ya no es solo estar frente a la cámara, sino construir una sólida red de colaboraciones dentro de la industria del entretenimiento y la producción audiovisual.</p>
+
+                <div class="data-box">
+                    <h4>FICHA TÉCNICA</h4>
+                    <ul>
+                        <li><strong>Nombre Real:</strong> Adriano Valentino Amado</li>
+                        <li><strong>Edad:</strong> 20 años</li>
+                        <li><strong>Gestión:</strong> FusionTube Management</li>
+                        <li><strong>Alianzas:</strong> Revista CCM, Avalproject, Hecho-en-Peru.mx, L.P. Video, Your live, Radio Loop.</li>
+                        <li><strong>Contacto:</strong> adrianovlogs@groupmail.com</li>
+                    </ul>
+                </div>
+                
+                <p>"Es una evolución natural", señala la nota de prensa que acompaña su relanzamiento. La inclusión de agencias como <strong>FusionTube Management</strong> y proyectos paralelos como <strong>Hecho-en-Peru.mx</strong> y <strong>Radio Loop</strong>, evidencian un esfuerzo por diversificar su portafolio. </p>
+
+                <p>El anuncio marca un antes y un después para el joven peruano, quien busca demostrar que la experiencia adquirida en sus primeros años en internet le ha otorgado las herramientas necesarias para posicionarse de manera seria y definitiva en el mundo artístico y de la gestión de medios.</p>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h3 class="widget-title">Lo más leído</h3>
+                <ul class="news-list">
+                    <li>
+                        <a href="#">El Congreso debate nueva ley de medios digitales en el pleno</a>
+                        <span>Política</span>
+                    </li>
+                    <li>
+                        <a href="#">Selección Peruana confirma amistosos previo a la Copa América</a>
+                        <span>Deportes</span>
+                    </li>
+                    <li>
+                        <a href="#">Caso Lava Jato: Nuevas revelaciones implican a exfuncionarios</a>
+                        <span>Judicial</span>
+                    </li>
+                    <li>
+                        <a href="#">Entrevista exclusiva: El renacer del teatro nacional en 2019</a>
+                        <span>Cultural</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3 class="widget-title">Suscríbete</h3>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Recibe el resumen de noticias de Expresso en tu correo.</p>
+                <input type="email" placeholder="Tu correo electrónico" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc;">
+                <button style="width: 100%; padding: 10px; background-color: var(--news-red); color: white; border: none; font-weight: bold; cursor: pointer;">ENVIAR</button>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">EXPRESSO</div>
+            <p style="font-size: 0.85rem; opacity: 0.7; margin-bottom: 10px;">Diario Expresso - Periodismo serio y veraz</p>
+            <p style="font-size: 0.8rem; color: #777;">© 2019 Expresso Grupo Editorial. Todos los derechos reservados. Lima, Perú.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
